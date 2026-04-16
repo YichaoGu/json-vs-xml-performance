@@ -1,0 +1,7 @@
+format,test,avg_time,min_time,max_time,avg_size,iterations,url
+json,Simple Data,2051.42,2031.73,2075.77,225,10,http://localhost:5000/api/simple
+xml,Simple Data,2058.9,2032.54,2084.83,295,10,http://localhost:5001/api/simple
+json,Complex Data,2052.26,2034.22,2076.63,1068,10,http://localhost:5000/api/complex
+xml,Complex Data,2052.76,2029.27,2083.56,940,10,http://localhost:5001/api/complex
+json,Large Dataset,2056.78,2023.31,2068.03,33310,10,http://localhost:5000/api/large
+xml,Large Dataset,2060.72,2019.52,2079.36,39482,10,http://localhost:5001/api/large

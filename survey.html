@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Survey - XML vs JSON Usability Study</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .instructions {
+            background: #e8f4fc;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .instructions h3 {
+            color: #1976D2;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .app-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .app-link {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            border: 2px solid #ddd;
+            transition: all 0.3s;
+        }
+        
+        .app-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .app-link.json {
+            border-color: #4CAF50;
+        }
+        
+        .app-link.xml {
+            border-color: #FF9800;
+        }
+        
+        .section {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section h3 {
+            color: #444;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .rating-scale {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        
+        .scale-label {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .scale-points {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .scale-point {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e9ecef;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        
+        .scale-point:hover {
+            background: #dee2e6;
+            transform: scale(1.1);
+        }
+        
+        .scale-point.selected {
+            background: #2196F3;
+            color: white;
+            border-color: #1976D2;
+        }
+        
+        .option-group {
+            margin: 15px 0;
+        }
+        
+        .option {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+        }
+        
+        .option.selected {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+        }
+        
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 80px;
+            margin-top: 5px;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+        }
+        
+        .submit-area {
+            padding: 30px;
+            text-align: center;
+            background: #f8f9fa;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .required {
+            color: #f44336;
+        }
+        
+        .result-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+        }
+        
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+        
+        @media (max-width: 768px) {
+            .app-links {
+                flex-direction: column;
+            }
+            
+            .rating-scale {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .scale-points {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 XML vs JSON Developer Experience Survey</h1>
+            <p>Honours Project Research - B01819976 | University of the West of Scotland</p>
+        </div>
+        
+        <div class="instructions">
+            <h3>🔍 Survey Instructions:</h3>
+            <ol>
+                <li><strong>Test Both Applications:</strong> Please interact with both applications to understand their functionality</li>
+                <li><strong>Complete All Sections:</strong> Answer all questions based on your experience and opinion</li>
+                <li><strong>Be Honest:</strong> There are no right or wrong answers - we value your genuine opinion</li>
+                <li><strong>Time Required:</strong> Approximately 10-15 minutes</li>
+            </ol>
+            
+            <div class="app-links">
+                <a href="http://localhost:5000" target="_blank" class="app-link json">
+                    <strong>🎯 JSON Application</strong><br>
+                    <small>Port 5000 - Modern JSON format</small>
+                </a>
+                <a href="http://localhost:5001" target="_blank" class="app-link xml">
+                    <strong>🎯 XML Application</strong><br>
+                    <small>Port 5001 - Traditional XML format</small>
+                </a>
+            </div>
+            
+            <p style="margin-top: 15px; font-size: 14px; color: #666;">
+                <strong>Note:</strong> If applications are not accessible, please inform the researcher to start the servers.
+            </p>
+        </div>
+        
+        <form id="surveyForm">
+            <!-- Section 1: Demographic Information -->
+            <div class="section">
+                <h3>1. Demographic Information</h3>
+                
+                <div class="question">
+                    <div class="question-text">1.1 Your Name or Identifier (optional):</div>
+                    <input type="text" id="participantName" placeholder="Enter your name or nickname" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">1.2 Years of Web Development Experience:<span class="required">*</span></div>
+                    <div class="option-group">
+                        <div class="option" onclick="selectOption(this, 'experience', '1')">
+                            <input type="radio" name="experience" value="1" required> Less than 1 year
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'experience', '2')">
+                            <input type="radio" name="experience" value="2"> 1-3 years
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'experience', '3')">
+                            <input type="radio" name="experience" value="3"> 3-5 years
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'experience', '4')">
+                            <input type="radio" name="experience" value="4"> More than 5 years
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">1.3 Primary Programming Language:<span class="required">*</span></div>
+                    <div class="option-group">
+                        <div class="option" onclick="selectOption(this, 'language', 'javascript')">
+                            <input type="radio" name="language" value="javascript" required> JavaScript/TypeScript
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'language', 'python')">
+                            <input type="radio" name="language" value="python"> Python
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'language', 'java')">
+                            <input type="radio" name="language" value="java"> Java/C#
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'language', 'other')">
+                            <input type="radio" name="language" value="other"> Other
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 2: JSON Usability Assessment -->
+            <div class="section">
+                <h3>2. JSON Format Evaluation</h3>
+                <p style="color: #666; margin-bottom: 20px;">Based on your experience with the JSON application (Port 5000)</p>
+                
+                <div class="question">
+                    <div class="question-text">2.1 How easy is JSON to understand and use?<span class="required">*</span></div>
+                    <div class="rating-scale">
+                        <div class="scale-label">Very Difficult</div>
+                        <div class="scale-points">
+                            <div class="scale-point" onclick="selectScale(this, 'json_ease', '1')">1</div>
+                            <div class="scale-point" onclick="selectScale(this, 'json_ease', '2')">2</div>
+                            <div class="scale-point" onclick="selectScale(this, 'json_ease', '3')">3</div>
+                            <div class="scale-point" onclick="selectScale(this, 'json_ease', '4')">4</div>
+                            <div class="scale-point" onclick="selectScale(this, 'json_ease', '5')">5</div>
+                        </div>
+                        <div class="scale-label">Very Easy</div>
+                    </div>
+                    <input type="hidden" id="json_ease" name="json_ease" required>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">2.2 How would you rate JSON's syntax simplicity?<span class="required">*</span></div>
+                    <div class="rating-scale">
+                        <div class="scale-label">Very Complex</div>
+                        <div class="scale-points">
+                            <div class="scale-point" onclick="selectScale(this, 'json_syntax', '1')">1</div>
+                            <div class="scale-point" onclick="selectScale(this, 'json_syntax', '2')">2</div>
+                            <div class="scale-point" onclick="selectScale(this, 'json_syntax', '3')">3</div>
+                            <div class="scale-point" onclick="selectScale(this, 'json_syntax', '4')">4</div>
+                            <div class="scale-point" onclick="selectScale(this, 'json_syntax', '5')">5</div>
+                        </div>
+                        <div class="scale-label">Very Simple</div>
+                    </div>
+                    <input type="hidden" id="json_syntax" name="json_syntax" required>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">2.3 How quickly can you write/read JSON data?<span class="required">*</span></div>
+                    <div class="rating-scale">
+                        <div class="scale-label">Very Slow</div>
+                        <div class="scale-points">
+                            <div class="scale-point" onclick="selectScale(this, 'json_speed', '1')">1</div>
+                            <div class="scale-point" onclick="selectScale(this, 'json_speed', '2')">2</div>
+                            <div class="scale-point" onclick="selectScale(this, 'json_speed', '3')">3</div>
+                            <div class="scale-point" onclick="selectScale(this, 'json_speed', '4')">4</div>
+                            <div class="scale-point" onclick="selectScale(this, 'json_speed', '5')">5</div>
+                        </div>
+                        <div class="scale-label">Very Fast</div>
+                    </div>
+                    <input type="hidden" id="json_speed" name="json_speed" required>
+                </div>
+            </div>
+            
+            <!-- Section 3: XML Usability Assessment -->
+            <div class="section">
+                <h3>3. XML Format Evaluation</h3>
+                <p style="color: #666; margin-bottom: 20px;">Based on your experience with the XML application (Port 5001)</p>
+                
+                <div class="question">
+                    <div class="question-text">3.1 How easy is XML to understand and use?<span class="required">*</span></div>
+                    <div class="rating-scale">
+                        <div class="scale-label">Very Difficult</div>
+                        <div class="scale-points">
+                            <div class="scale-point" onclick="selectScale(this, 'xml_ease', '1')">1</div>
+                            <div class="scale-point" onclick="selectScale(this, 'xml_ease', '2')">2</div>
+                            <div class="scale-point" onclick="selectScale(this, 'xml_ease', '3')">3</div>
+                            <div class="scale-point" onclick="selectScale(this, 'xml_ease', '4')">4</div>
+                            <div class="scale-point" onclick="selectScale(this, 'xml_ease', '5')">5</div>
+                        </div>
+                        <div class="scale-label">Very Easy</div>
+                    </div>
+                    <input type="hidden" id="xml_ease" name="xml_ease" required>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">3.2 How clear is XML's tag-based structure?<span class="required">*</span></div>
+                    <div class="rating-scale">
+                        <div class="scale-label">Very Confusing</div>
+                        <div class="scale-points">
+                            <div class="scale-point" onclick="selectScale(this, 'xml_structure', '1')">1</div>
+                            <div class="scale-point" onclick="selectScale(this, 'xml_structure', '2')">2</div>
+                            <div class="scale-point" onclick="selectScale(this, 'xml_structure', '3')">3</div>
+                            <div class="scale-point" onclick="selectScale(this, 'xml_structure', '4')">4</div>
+                            <div class="scale-point" onclick="selectScale(this, 'xml_structure', '5')">5</div>
+                        </div>
+                        <div class="scale-label">Very Clear</div>
+                    </div>
+                    <input type="hidden" id="xml_structure" name="xml_structure" required>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">3.3 How would you rate XML's data validation capabilities?<span class="required">*</span></div>
+                    <div class="rating-scale">
+                        <div class="scale-label">Very Poor</div>
+                        <div class="scale-points">
+                            <div class="scale-point" onclick="selectScale(this, 'xml_validation', '1')">1</div>
+                            <div class="scale-point" onclick="selectScale(this, 'xml_validation', '2')">2</div>
+                            <div class="scale-point" onclick="selectScale(this, 'xml_validation', '3')">3</div>
+                            <div class="scale-point" onclick="selectScale(this, 'xml_validation', '4')">4</div>
+                            <div class="scale-point" onclick="selectScale(this, 'xml_validation', '5')">5</div>
+                        </div>
+                        <div class="scale-label">Excellent</div>
+                    </div>
+                    <input type="hidden" id="xml_validation" name="xml_validation" required>
+                </div>
+            </div>
+            
+            <!-- Section 4: Comparative Analysis -->
+            <div class="section">
+                <h3>4. Comparative Analysis & Preferences</h3>
+                
+                <div class="question">
+                    <div class="question-text">4.1 Which format would you prefer for a new web project?<span class="required">*</span></div>
+                    <div class="option-group">
+                        <div class="option" onclick="selectOption(this, 'preference', 'json')">
+                            <input type="radio" name="preference" value="json" required> JSON
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'preference', 'xml')">
+                            <input type="radio" name="preference" value="xml"> XML
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'preference', 'depends')">
+                            <input type="radio" name="preference" value="depends"> Depends on the project requirements
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">4.2 For complex enterprise systems, which format is better suited?<span class="required">*</span></div>
+                    <div class="option-group">
+                        <div class="option" onclick="selectOption(this, 'enterprise', 'json')">
+                            <input type="radio" name="enterprise" value="json" required> JSON
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'enterprise', 'xml')">
+                            <input type="radio" name="enterprise" value="xml"> XML
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'enterprise', 'both')">
+                            <input type="radio" name="enterprise" value="both"> Both have their place
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">4.3 What is the biggest advantage of JSON?<span class="required">*</span></div>
+                    <textarea id="json_advantage" name="json_advantage" placeholder="Please describe the main advantage of JSON from your perspective..." required></textarea>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">4.4 What is the biggest disadvantage of XML?<span class="required">*</span></div>
+                    <textarea id="xml_disadvantage" name="xml_disadvantage" placeholder="Please describe the main disadvantage of XML from your perspective..." required></textarea>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">4.5 Learning curve comparison - which is easier to learn?<span class="required">*</span></div>
+                    <div class="option-group">
+                        <div class="option" onclick="selectOption(this, 'learning', 'json')">
+                            <input type="radio" name="learning" value="json" required> JSON is easier to learn
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'learning', 'xml')">
+                            <input type="radio" name="learning" value="xml"> XML is easier to learn
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'learning', 'similar')">
+                            <input type="radio" name="learning" value="similar"> Both have similar learning curves
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 5: Additional Comments -->
+            <div class="section">
+                <h3>5. Additional Comments & Suggestions</h3>
+                
+                <div class="question">
+                    <div class="question-text">5.1 Any additional comments about the two formats?</div>
+                    <textarea id="comments" name="comments" placeholder="Share any other thoughts, experiences, or suggestions regarding XML and JSON..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">5.2 How could this research study be improved?</div>
+                    <textarea id="improvements" name="improvements" placeholder="Your feedback is valuable for improving this research..."></textarea>
+                </div>
+            </div>
+            
+            <!-- Submit Section -->
+            <div class="submit-area">
+                <p style="margin-bottom: 20px; color: #666;">
+                    <strong>Total Questions: 15</strong> (10 core questions + 5 demographic/feedback questions)<br>
+                    All marked with <span class="required">*</span> are required
+                </p>
+                
+                <button type="button" class="submit-btn" onclick="validateAndSubmit()">Submit Survey Responses</button>
+                
+                <div id="resultMessage" class="result-message"></div>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        // Store selected options
+        const selectedOptions = {};
+        
+        // Function to select radio option with visual feedback
+        function selectOption(element, name, value) {
+            const options = document.querySelectorAll(`.option input[name="${name}"]`);
+            options.forEach(opt => {
+                opt.checked = false;
+                opt.parentElement.classList.remove('selected');
+            });
+            
+            const radio = element.querySelector('input[type="radio"]');
+            radio.checked = true;
+            element.classList.add('selected');
+            selectedOptions[name] = value;
+            
+            // Trigger change event for validation
+            radio.dispatchEvent(new Event('change'));
+        }
+        
+        // Function to select scale point
+        function selectScale(element, name, value) {
+            const points = document.querySelectorAll(`.scale-point`);
+            points.forEach(point => {
+                if (point.parentElement === element.parentElement) {
+                    point.classList.remove('selected');
+                }
+            });
+            
+            element.classList.add('selected');
+            document.getElementById(name).value = value;
+            selectedOptions[name] = value;
+        }
+        
+        // Function to validate form
+        function validateForm() {
+            let isValid = true;
+            const requiredInputs = document.querySelectorAll('[required]');
+            const errorMessages = [];
+            
+            requiredInputs.forEach(input => {
+                if (input.type === 'radio') {
+                    const name = input.name;
+                    const checked = document.querySelector(`input[name="${name}"]:checked`);
+                    if (!checked) {
+                        isValid = false;
+                        if (!errorMessages.includes(name)) {
+                            errorMessages.push(name);
+                        }
+                    }
+                } else if (input.type === 'hidden') {
+                    if (!input.value) {
+                        isValid = false;
+                        if (!errorMessages.includes(input.name)) {
+                            errorMessages.push(input.name);
+                        }
+                    }
+                } else if (input.tagName === 'TEXTAREA') {
+                    if (!input.value.trim()) {
+                        isValid = false;
+                        if (!errorMessages.includes(input.name)) {
+                            errorMessages.push(input.name);
+                        }
+                    }
+                }
+            });
+            
+            return { isValid, errorMessages };
+        }
+        
+        // Function to collect all form data
+        function collectFormData() {
+            const formData = {
+                // Demographic
+                participant_name: document.getElementById('participantName').value || 'Anonymous',
+                experience: document.querySelector('input[name="experience"]:checked')?.value,
+                language: document.querySelector('input[name="language"]:checked')?.value,
+                
+                // JSON ratings
+                json_ease: document.getElementById('json_ease').value,
+                json_syntax: document.getElementById('json_syntax').value,
+                json_speed: document.getElementById('json_speed').value,
+                
+                // XML ratings
+                xml_ease: document.getElementById('xml_ease').value,
+                xml_structure: document.getElementById('xml_structure').value,
+                xml_validation: document.getElementById('xml_validation').value,
+                
+                // Comparative
+                preference: document.querySelector('input[name="preference"]:checked')?.value,
+                enterprise: document.querySelector('input[name="enterprise"]:checked')?.value,
+                json_advantage: document.getElementById('json_advantage').value.trim(),
+                xml_disadvantage: document.getElementById('xml_disadvantage').value.trim(),
+                learning: document.querySelector('input[name="learning"]:checked')?.value,
+                
+                // Additional
+                comments: document.getElementById('comments').value.trim(),
+                improvements: document.getElementById('improvements').value.trim(),
+                
+                // Metadata
+                submission_timestamp: new Date().toISOString(),
+                survey_version: "2.0",
+                project_id: "B01819976"
+            };
+            
+            return formData;
+        }
+        
+        // Main submission function
+        function validateAndSubmit() {
+            const validation = validateForm();
+            
+            if (!validation.isValid) {
+                const errorMsg = `Please complete all required fields (${validation.errorMessages.length} sections incomplete)`;
+                showMessage(errorMsg, 'error');
+                
+                // Scroll to first error
+                const firstError = validation.errorMessages[0];
+                const errorElement = document.querySelector(`[name="${firstError}"]`);
+                if (errorElement) {
+                    errorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                
+                return;
+            }
+            
+            const formData = collectFormData();
+            
+            // Create downloadable JSON file
+            const jsonStr = JSON.stringify(formData, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            // Create download link
+            const timestamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+            const filename = `survey_response_${timestamp}.json`;
+            
+            const downloadLink = document.createElement('a');
+            downloadLink.href = url;
+            downloadLink.download = filename;
+            downloadLink.style.display = 'none';
+            
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+            
+            // Show success message
+            showMessage('✅ Survey submitted successfully! Your responses have been downloaded as a JSON file.', 'success');
+            
+            // Optional: Clear form after successful submission
+            setTimeout(() => {
+                document.getElementById('surveyForm').reset();
+                // Clear visual selections
+                document.querySelectorAll('.option.selected, .scale-point.selected').forEach(el => {
+                    el.classList.remove('selected');
+                });
+                showMessage('Form has been reset. Thank you for your participation!', 'success');
+            }, 3000);
+        }
+        
+        // Function to show messages
+        function showMessage(message, type) {
+            const resultDiv = document.getElementById('resultMessage');
+            resultDiv.textContent = message;
+            resultDiv.className = `result-message ${type}`;
+            resultDiv.style.display = 'block';
+            
+            // Scroll to message
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        // Initialize tooltips for scale points
+        document.addEventListener('DOMContentLoaded', function() {
+            const scalePoints = document.querySelectorAll('.scale-point');
+            scalePoints.forEach((point, index) => {
+                point.title = `Rating: ${index + 1}`;
+            });
+        });
+    </script>
+</body>
+</html>

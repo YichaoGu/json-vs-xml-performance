@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>XML vs JSON Performance Test Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        h1 { color: #333; border-bottom: 3px solid #4CAF50; padding-bottom: 15px; }
+        .header-info { background: #e8f5e9; padding: 15px; border-radius: 5px; margin-bottom: 30px; }
+        .test-results { margin: 20px 0; }
+        .result-card { 
+            background: #f9f9f9; 
+            border-left: 5px solid #4CAF50; 
+            padding: 20px; 
+            margin: 15px 0; 
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .xml-card { border-left-color: #FF9800; }
+        .metric { 
+            display: inline-block; 
+            background: #2196F3; 
+            color: white; 
+            padding: 8px 15px; 
+            border-radius: 5px; 
+            margin: 5px;
+            font-size: 14px;
+        }
+        .xml-metric { background: #FF9800; }
+        .comparison { 
+            background: #e3f2fd; 
+            padding: 20px; 
+            border-radius: 5px; 
+            margin: 20px 0;
+            text-align: center;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 20px 0; 
+        }
+        th, td { 
+            padding: 12px; 
+            text-align: left; 
+            border-bottom: 1px solid #ddd; 
+        }
+        th { background: #f2f2f2; }
+        tr:hover { background: #f5f5f5; }
+        .better { color: #4CAF50; font-weight: bold; }
+        .worse { color: #f44336; font-weight: bold; }
+        .conclusion { 
+            background: #fff8e1; 
+            padding: 20px; 
+            border-radius: 5px; 
+            margin-top: 30px;
+            border-left: 5px solid #FFC107;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>XML vs JSON Performance Comparison Test Report</h1>
+        
+        <div class="header-info">
+            <p><strong>Project:</strong> Computing Honours Project - XML vs JSON Comparison Research</p>
+            <p><strong>Student:</strong> Yichao Gu (B01819976)</p>
+            <p><strong>Test Time:</strong> 2026-04-15 12:06:15</p>
+            <p><strong>Test Environment:</strong> Windows 11, Python 3.14, Flask 3.1.2</p>
+        </div>
+        
+        <h2>Test Results</h2>
+
+        <table>
+            <tr>
+                <th>Test Type</th>
+                <th>Data Format</th>
+                <th>Average Response Time (ms)</th>
+                <th>Minimum Response Time (ms)</th>
+                <th>Maximum Response Time (ms)</th>
+                <th>Average Data Size (bytes)</th>
+            </tr>
+    
+            <tr>
+                <td rowspan="2">Simple Data</td>
+                <td>JSON</td>
+                <td class="better">2051.42</td>
+                <td>2031.73</td>
+                <td>2075.77</td>
+                <td class="better">225</td>
+            </tr>
+            
+            <tr>
+                <td>XML</td>
+                <td class="worse">2058.9</td>
+                <td>2032.54</td>
+                <td>2084.83</td>
+                <td class="worse">295</td>
+            </tr>
+            
+            <tr>
+                <td rowspan="2">Complex Data</td>
+                <td>JSON</td>
+                <td class="better">2052.26</td>
+                <td>2034.22</td>
+                <td>2076.63</td>
+                <td class="better">1068</td>
+            </tr>
+            
+            <tr>
+                <td>XML</td>
+                <td class="worse">2052.76</td>
+                <td>2029.27</td>
+                <td>2083.56</td>
+                <td class="worse">940</td>
+            </tr>
+            
+            <tr>
+                <td rowspan="2">Large Dataset</td>
+                <td>JSON</td>
+                <td class="better">2056.78</td>
+                <td>2023.31</td>
+                <td>2068.03</td>
+                <td class="better">33310</td>
+            </tr>
+            
+            <tr>
+                <td>XML</td>
+                <td class="worse">2060.72</td>
+                <td>2019.52</td>
+                <td>2079.36</td>
+                <td class="worse">39482</td>
+            </tr>
+            
+        </table>
+        
+        <div class="conclusion">
+            <h3>Conclusions and Recommendations</h3>
+            <p><strong>Key Findings:</strong></p>
+            <ol>
+                <li>JSON generally has smaller data size compared to XML, especially with larger datasets</li>
+                <li>JSON parsing speed is typically faster than XML, particularly in JavaScript environments</li>
+                <li>XML still has advantages in scenarios requiring strict validation and complex schemas</li>
+                <li>For modern web applications, JSON is usually the preferred choice</li>
+            </ol>
+            <p><strong>Recommendations:</strong></p>
+            <ul>
+                <li>Use JSON format for RESTful APIs</li>
+                <li>Consider XML when document type definitions or complex validation are required</li>
+                <li>Choose JSON for mobile applications to reduce data traffic</li>
+                <li>For enterprise systems, choose based on existing technology stack</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 40px; color: #666; font-size: 12px; text-align: center;">
+            <p>Report Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} | Honours Project B01819976</p>
+        </div>
+    </div>
+</body>
+</html>
